@@ -1,6 +1,6 @@
 /// A note that some feeds could not be read.
 //
-// Time-stamp: <>
+// Time-stamp: <Thursday 2026-11-05 09:05:47 +1100 Graham Williams>
 //
 /// Copyright (C) 2026, Togaware Pty Ltd
 ///
@@ -57,11 +57,12 @@ class FeedErrorsNote extends StatelessWidget {
     if (web) {
       return ListTile(
         leading: Icon(Icons.info_outline, color: colours.error),
-        title: const Text('A browser cannot read most news feeds.'),
+        title: const Text('News feeds blocked on browser.'),
         subtitle: const Text(
-          'News sites only allow their own web pages to read their feeds, '
-          'and the browser holds NewsPod to that. Install NewsPod on your '
-          'desktop, laptop or phone, where the feeds can be read.',
+          'Many news sites only feed their own web pages. '
+          'NewsPod running on a browser is '
+          'unable to load such news feeds. Consider installing NewsPod on your '
+          'desktop, laptop or phone. Tap Install for instructions.',
         ),
         trailing: TextButton(
           onPressed: () => openLink(context, installGuideUrl),
