@@ -23,7 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 1.0 Stock Prices and Settings
 
-+ Stock prices above the news, Feeds and Stocks under Settings, solidui 2.1 [1.0.0 20261210 gjw]
++ Stock prices above the news, chosen under Settings [1.0.0 20261210 gjw]
 
 ## 0.2 Pod Synced News
 

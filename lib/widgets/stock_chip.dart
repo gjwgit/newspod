@@ -71,7 +71,7 @@ Open its page on Yahoo Finance, with its price over time and its news.
           borderRadius: BorderRadius.circular(16),
           onTap: () => openLink(
             context,
-            'https://finance.yahoo.com/quote/${Uri.encodeComponent(symbol)}',
+            Uri.https('finance.yahoo.com', '/quote/$symbol').toString(),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
