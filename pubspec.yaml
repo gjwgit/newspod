@@ -1,7 +1,7 @@
 name: newspod
 description: "A privacy-first news feed reader."
 publish_to: 'none'
-version: 0.2.8+11
+version: 1.0.0+12
 
 environment:
   sdk: ^3.11.3
@@ -20,10 +20,11 @@ dependencies:
   html: ^0.15.6
   http: ^1.6.0
   intl: ^0.20.2
-  markdown_tooltip: ^0.0.10
+  markdown_tooltip: ^1.0.0
+  material_ui: ^1.11.0
   shared_preferences: ^2.5.6
-  solidpod: ^1.1.2
-  solidui: ^1.5.15
+  solidpod: ^2.1.0
+  solidui: ^2.1.0
   url_launcher: ^6.3.3
   window_manager: ^0.5.2
   xml: ^7.0.1

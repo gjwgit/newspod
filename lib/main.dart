@@ -25,8 +25,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:solidui/solidui.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -34,6 +33,9 @@ import 'package:newspod/app.dart';
 import 'package:newspod/constants/app.dart';
 import 'package:newspod/services/feed_list.dart';
 import 'package:newspod/services/news.dart';
+import 'package:newspod/services/show_stocks.dart';
+import 'package:newspod/services/stock_list.dart';
+import 'package:newspod/services/stock_quotes.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,6 +48,13 @@ void main() async {
   await feedList.load();
   await news.load();
   news.refresh();
+
+  // 20261210 gjw Likewise the stocks, and whether their prices show above the
+  // news, which is off until turned on under Settings.
+
+  await stockList.load();
+  await showStocks.load();
+  stockQuotes.refresh();
 
   // 20260913 gjw Open at the size the window was last left at, and keep that
   // size up to date as it is resized. The user sets the size, and turns off

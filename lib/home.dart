@@ -25,19 +25,20 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:solidpod/solidpod.dart' show getWebId;
 import 'package:solidui/solidui.dart';
 
 import 'package:newspod/constants/app.dart';
 import 'package:newspod/models/story_place.dart';
-import 'package:newspod/screens/feeds_screen.dart';
 import 'package:newspod/screens/news_screen.dart';
+import 'package:newspod/screens/settings_screen.dart';
 import 'package:newspod/screens/stories_screen.dart';
 import 'package:newspod/services/news.dart';
+import 'package:newspod/services/stock_list.dart';
+import 'package:newspod/services/stock_quotes.dart';
 
-/// The scaffold: the News, Later, Viewed, Dismissed and Feeds pages, a
+/// The scaffold: the News, Later, Viewed, Dismissed and Settings pages, a
 /// Refresh button in the app bar, and the login status for the optional Pod.
 
 class Home extends StatefulWidget {
@@ -59,10 +60,15 @@ class _HomeState extends State<Home> {
   // 20261102 gjw Once logged in the feeds, and the stories dismissed, kept
   // for later and viewed on other devices, are fetched, and changes made
   // here while logged out reach the Pod.
+  //
+  // 20261210 gjw The stocks too.
 
   Future<void> _loadWebId() async {
     final webId = await getWebId();
-    if (webId != null) news.sync();
+    if (webId != null) {
+      news.sync();
+      stockList.sync();
+    }
     if (mounted) setState(() => _webId = webId);
   }
 
@@ -76,8 +82,12 @@ class _HomeState extends State<Home> {
             icon: Icons.refresh,
             tooltip:
                 '**Refresh**\n\nRead every feed again for the latest '
-                'stories. On a phone, pulling the news down does the same.',
-            onPressed: news.refresh,
+                'stories, and the latest stock prices when shown. On a phone, '
+                'pulling the news down does the same.',
+            onPressed: () {
+              news.refresh();
+              stockQuotes.refresh();
+            },
           ),
         ],
 
@@ -105,7 +115,8 @@ class _HomeState extends State<Home> {
 NewsPod gathers the stories from the RSS and Atom feeds you choose into one
 list, newest first. Tap a story to read it in full on its own site, and it
 moves to Viewed. Swipe it right to keep it for later, or left to remove it.
-Find, add and remove feeds under Feeds.
+Find, add and remove feeds under Settings, and choose stocks whose prices
+show above the news.
 
 There is no account, no tracking and no algorithm choosing what you see. Your
 feeds, and the stories you keep, view and swipe away, are kept on this device.
@@ -172,12 +183,13 @@ for later and viewed, and the same stories stay away.
           ),
         ),
         SolidMenuItem(
-          title: 'Feeds',
-          icon: Icons.rss_feed,
+          title: 'Settings',
+          icon: Icons.settings_outlined,
           tooltip:
-              '**Feeds**\n\nThe feeds the news comes from. Find a feed by a '
-              'site\'s address or by words, add it, or remove one.',
-          child: FeedsScreen(),
+              '**Settings**\n\nThe feeds the news comes from: find a feed by '
+              'a site\'s address or by words, add it, or remove one. And the '
+              'stocks whose prices show in a row above the news, none to start.',
+          child: SettingsScreen(),
         ),
       ],
     );

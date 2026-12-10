@@ -28,7 +28,7 @@ library;
 import 'package:newspod/models/feed.dart';
 
 /// A few well known feeds so the news is there on first opening. Each can be
-/// removed under Feeds.
+/// removed under Settings.
 
 const defaultFeeds = [
   Feed(

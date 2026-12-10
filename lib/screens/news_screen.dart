@@ -25,15 +25,18 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:newspod/services/news.dart';
+import 'package:newspod/services/stock_quotes.dart';
 import 'package:newspod/widgets/dismissible_story.dart';
 import 'package:newspod/widgets/feed_errors_note.dart';
+import 'package:newspod/widgets/stock_row.dart';
 
 /// The news list, pulled down to refresh, each story moved to viewed once
 /// opened, and swiped right to keep it for later or left to remove it, with a
-/// note at the top when a feed could not be read.
+/// note at the top when a feed could not be read, under the row of stock
+/// prices when shown.
 
 class NewsScreen extends StatelessWidget {
   const NewsScreen({super.key});
@@ -51,10 +54,12 @@ class NewsScreen extends StatelessWidget {
 
         return Column(
           children: [
+            const StockRow(),
             if (news.loading) const LinearProgressIndicator(),
             Expanded(
               child: RefreshIndicator(
-                onRefresh: news.refresh,
+                onRefresh: () =>
+                    Future.wait([news.refresh(), stockQuotes.refresh()]),
                 child: ListView(
                   children: [
                     if (news.errors.isNotEmpty)
@@ -64,7 +69,7 @@ class NewsScreen extends StatelessWidget {
                         padding: EdgeInsets.all(32),
                         child: Text(
                           'No stories. Pull down for the latest, or add a '
-                          'feed under Feeds.',
+                          'feed under Settings.',
                           textAlign: TextAlign.center,
                         ),
                       ),

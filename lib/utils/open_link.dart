@@ -25,8 +25,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Open [link] in the browser, or say in a dialog that it could not be.
@@ -42,7 +41,7 @@ Future<bool> openLink(BuildContext context, String link) async {
   await showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Could Not Open the Story'),
+      title: const Text('Could Not Open the Page'),
       content: Text('No browser would open $link'),
       actions: [
         TextButton(

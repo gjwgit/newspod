@@ -26,7 +26,8 @@
 library;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 import 'package:newspod/constants/app.dart';
 import 'package:newspod/utils/open_link.dart';
@@ -78,7 +79,7 @@ class FeedErrorsNote extends StatelessWidget {
             ? 'One feed could not be read.'
             : '$count feeds could not be read.',
       ),
-      subtitle: const Text('Feeds says why.'),
+      subtitle: const Text('Settings, under Feeds, says why.'),
     );
   }
 }

@@ -15,9 +15,15 @@ picture. Tap a story to read it in full on its own site, and it moves to
 **Viewed**, the latest viewed first, to find again. Pull the list down,
 or tap **Refresh**, for the latest. A new install starts with a few well
 known feeds, ABC News, BBC World, The Guardian and The Conversation.
-Under **Feeds** find more: give a site's address to list the feeds it
-offers, or words to search for among the feeds followed on Feedly, and
-add those you want. Remove any you do not want. Swipe a story right to
+Under **Settings**, **Feeds** finds more: give a site's address to list
+the feeds it offers, or words to search for among the feeds followed on
+Feedly, and add those you want. Remove any you do not want. Under
+**Settings**, **Stocks** turns on a row of stock prices above the news,
+each with its change since the previous close. Find the stocks and
+indexes to add by a company's name or a symbol, like Commonwealth Bank
+or BHP.AX, searched for on Yahoo Finance. There are none to start. Tap
+one in the row for its Yahoo Finance page, with its price over time and
+its news. Swipe a story right to
 keep it under **Later**, even after its feed drops it, and swipe it
 right there once read to move it to **Viewed**. Swipe a story left to
 remove it from the news. **Dismissed** lists the stories removed, while
