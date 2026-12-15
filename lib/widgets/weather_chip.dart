@@ -80,8 +80,10 @@ and high and the sky now, from Open-Meteo. Tap for its forecast on Yr.
           // forecasts anywhere by latitude and longitude, without ads.
           onTap: () => openLink(
             context,
-            'https://www.yr.no/en/forecast/daily-table/'
-            '${place.latitude},${place.longitude}',
+            Uri.https(
+              'www.yr.no',
+              '/en/forecast/daily-table/${place.latitude},${place.longitude}',
+            ).toString(),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
