@@ -37,4 +37,12 @@ void main() {
     expect(find.text('Canberra'), findsOneWidget);
     expect(find.text('—'), findsOneWidget);
   });
+
+  testWidgets('it can be tapped, to open its forecast', (tester) async {
+    await tester.pumpWidget(
+      _wrap(const WeatherChip(place: _canberra, fahrenheit: false)),
+    );
+
+    expect(find.byType(InkWell), findsOneWidget);
+  });
 }

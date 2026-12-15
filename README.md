@@ -26,12 +26,12 @@ one in the row for its Yahoo Finance page, with its price over time and
 its news. Under **Settings**, **Weather** turns on a row under the
 stocks with the weather at the places you add, found by name on
 Open-Meteo, like `Canberra 17.8 (11 - 34 overcast)`: the temperature
-now, then today's low and high and the sky, in °C or °F as chosen. Swipe
-a story right to keep it under **Later**, even after its feed drops it,
-and swipe it right there once read to move it to **Viewed**. Swipe a
-story left to remove it from the news. **Dismissed** lists the stories
-removed, while their feeds still have them, and a swipe right brings
-one back.
+now, then today's low and high and the sky, in °C or °F as chosen. Tap
+a place for its forecast on Yr. Swipe a story right to keep it under
+**Later**, even after its feed drops it, and swipe it right there once
+read to move it to **Viewed**. Swipe a story left to remove it from the
+news. **Dismissed** lists the stories removed, while their feeds still
+have them, and a swipe right brings one back.
 
 There is no account, no tracking and no algorithm deciding what you see:
 just the feeds you chose, newest first. Your feeds, and the stories you

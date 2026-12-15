@@ -23,6 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 1.0 Stock Prices and Settings
 
++ Tap a place's weather for its forecast on Yr [1.0.2 20261216 gjw]
 + Weather for chosen places under the stocks, °C or °F [1.0.1 20261216 gjw]
 + Stock prices above the news, chosen under Settings [1.0.0 20261210 gjw]
 

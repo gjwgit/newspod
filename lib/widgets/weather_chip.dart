@@ -30,9 +30,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:newspod/models/place.dart';
 import 'package:newspod/models/weather.dart';
+import 'package:newspod/utils/open_link.dart';
 
 /// A place's name and its weather, like Canberra 17.8 (11 - 34 overcast), or
-/// a dash when its weather could not be read.
+/// a dash when its weather could not be read. Tapped, its forecast on Yr
+/// opens.
 
 class WeatherChip extends StatelessWidget {
   const WeatherChip({
@@ -65,24 +67,35 @@ class WeatherChip extends StatelessWidget {
 **${place.name}**
 
 ${where}The temperature now in °${fahrenheit ? 'F' : 'C'}, then today's low
-and high and the sky now, from Open-Meteo.
+and high and the sky now, from Open-Meteo. Tap for its forecast on Yr.
 
 """,
       child: Material(
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 8,
-            children: [
-              Text(
-                place.name,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              Text(weather?.text(fahrenheit: fahrenheit) ?? '—'),
-            ],
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+
+          // 20261216 gjw Yr, from the Norwegian Meteorological Institute,
+          // forecasts anywhere by latitude and longitude, without ads.
+          onTap: () => openLink(
+            context,
+            'https://www.yr.no/en/forecast/daily-table/'
+            '${place.latitude},${place.longitude}',
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 8,
+              children: [
+                Text(
+                  place.name,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text(weather?.text(fahrenheit: fahrenheit) ?? '—'),
+              ],
+            ),
           ),
         ),
       ),
