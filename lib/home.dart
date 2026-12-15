@@ -35,8 +35,10 @@ import 'package:newspod/screens/news_screen.dart';
 import 'package:newspod/screens/settings_screen.dart';
 import 'package:newspod/screens/stories_screen.dart';
 import 'package:newspod/services/news.dart';
+import 'package:newspod/services/place_list.dart';
 import 'package:newspod/services/stock_list.dart';
 import 'package:newspod/services/stock_quotes.dart';
+import 'package:newspod/services/weather_reports.dart';
 
 /// The scaffold: the News, Later, Viewed, Dismissed and Settings pages, a
 /// Refresh button in the app bar, and the login status for the optional Pod.
@@ -62,12 +64,15 @@ class _HomeState extends State<Home> {
   // here while logged out reach the Pod.
   //
   // 20261210 gjw The stocks too.
+  //
+  // 20261216 gjw And the places for the weather.
 
   Future<void> _loadWebId() async {
     final webId = await getWebId();
     if (webId != null) {
       news.sync();
       stockList.sync();
+      placeList.sync();
     }
     if (mounted) setState(() => _webId = webId);
   }
@@ -82,11 +87,13 @@ class _HomeState extends State<Home> {
             icon: Icons.refresh,
             tooltip:
                 '**Refresh**\n\nRead every feed again for the latest '
-                'stories, and the latest stock prices when shown. On a phone, '
+                'stories, and the latest stock prices and weather when shown. On '
+                'a phone, '
                 'pulling the news down does the same.',
             onPressed: () {
               news.refresh();
               stockQuotes.refresh();
+              weatherReports.refresh();
             },
           ),
         ],
@@ -116,7 +123,7 @@ NewsPod gathers the stories from the RSS and Atom feeds you choose into one
 list, newest first. Tap a story to read it in full on its own site, and it
 moves to Viewed. Swipe it right to keep it for later, or left to remove it.
 Find, add and remove feeds under Settings, and choose stocks whose prices
-show above the news.
+show above the news, and places whose weather shows under them.
 
 There is no account, no tracking and no algorithm choosing what you see. Your
 feeds, and the stories you keep, view and swipe away, are kept on this device.
@@ -188,7 +195,8 @@ for later and viewed, and the same stories stay away.
           tooltip:
               '**Settings**\n\nThe feeds the news comes from: find a feed by '
               'a site\'s address or by words, add it, or remove one. And the '
-              'stocks whose prices show in a row above the news, none to start.',
+              'stocks whose prices show in a row above the news, and the '
+              'places whose weather shows under them, none to start.',
           child: SettingsScreen(),
         ),
       ],

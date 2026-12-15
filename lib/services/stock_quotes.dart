@@ -30,6 +30,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'package:newspod/models/quote.dart';
+import 'package:newspod/services/device_switch.dart';
 import 'package:newspod/services/fetch_quote.dart';
 import 'package:newspod/services/show_stocks.dart';
 import 'package:newspod/services/stock_list.dart';
@@ -45,7 +46,7 @@ class StockQuotes extends ChangeNotifier {
   }
 
   final StockList _list;
-  final ShowStocks _show;
+  final DeviceSwitch _show;
   final QuoteFetcher _fetch;
 
   /// The prices read, by symbol. A symbol that could not be read is missing.

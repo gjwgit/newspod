@@ -25,7 +25,6 @@
 
 library;
 
-import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:newspod/models/found_feed.dart';
@@ -33,13 +32,14 @@ import 'package:newspod/services/feed_list.dart';
 import 'package:newspod/services/fetch_feed.dart';
 import 'package:newspod/services/find_feeds.dart';
 import 'package:newspod/services/news.dart';
+import 'package:newspod/widgets/find_field.dart';
 import 'package:newspod/widgets/found_feed_tile.dart';
 
 /// The address of a feed or a site, or words to search for, and the feeds
 /// found, each to add. What is wrong shows under the field until it is
 /// edited.
 
-class FindFeedsField extends StatefulWidget {
+class FindFeedsField extends StatelessWidget {
   const FindFeedsField({
     super.key,
     this.find = findFeeds,
@@ -55,68 +55,13 @@ class FindFeedsField extends StatefulWidget {
   final FeedFetcher fetch;
 
   @override
-  State<FindFeedsField> createState() => _FindFeedsFieldState();
-}
-
-class _FindFeedsFieldState extends State<FindFeedsField> {
-  final _controller = TextEditingController();
-  List<FoundFeed> _found = const [];
-  String? _error;
-  bool _busy = false;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  Future<void> _find() async {
-    final text = _controller.text.trim();
-
-    if (text.isEmpty) {
-      return setState(
-        () => _error = 'Enter a feed or site address, or words to search for.',
-      );
-    }
-
-    setState(() => _busy = true);
-
-    try {
-      _found = await widget.find(text);
-    } catch (e) {
-      _found = const [];
-      _error = feedError(e);
-    }
-
-    if (mounted) setState(() => _busy = false);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: TextField(
-                controller: _controller,
-                enabled: !_busy,
-                decoration: InputDecoration(
-                  labelText: 'Find feeds',
-                  hintText: 'abc.net.au, or words like canberra',
-                  errorText: _error,
-                  errorMaxLines: 3,
-                ),
-                onChanged: (_) => setState(() => _error = null),
-                onSubmitted: (_) => _find(),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: MarkdownTooltip(
-                message: """
+    return FindField<FoundFeed>(
+      find: find,
+      label: 'Find feeds',
+      hint: 'abc.net.au, or words like canberra',
+      empty: 'Enter a feed or site address, or words to search for.',
+      tooltip: """
 
 **Find Feeds**
 
@@ -125,37 +70,9 @@ words to search for: they are sent to Feedly, which suggests the feeds most
 followed there.
 
 """,
-                child: FilledButton(
-                  onPressed: _busy ? null : _find,
-                  child: _busy
-                      ? const SizedBox.square(
-                          dimension: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Find'),
-                ),
-              ),
-            ),
-          ],
-        ),
-
-        // 20261103 gjw The tiles show which feeds are already added, so
-        // they follow the feed list, as Undo on a removed feed changes it.
-        ListenableBuilder(
-          listenable: feedList,
-          builder: (context, _) => Column(
-            children: [
-              for (final found in _found)
-                FoundFeedTile(
-                  key: ValueKey(found.url),
-                  found: found,
-                  fetch: widget.fetch,
-                ),
-              if (_found.isNotEmpty) const Divider(),
-            ],
-          ),
-        ),
-      ],
+      added: feedList,
+      tileOf: (found) =>
+          FoundFeedTile(key: ValueKey(found.url), found: found, fetch: fetch),
     );
   }
 }

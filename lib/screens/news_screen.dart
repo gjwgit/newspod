@@ -29,14 +29,16 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:newspod/services/news.dart';
 import 'package:newspod/services/stock_quotes.dart';
+import 'package:newspod/services/weather_reports.dart';
 import 'package:newspod/widgets/dismissible_story.dart';
 import 'package:newspod/widgets/feed_errors_note.dart';
 import 'package:newspod/widgets/stock_row.dart';
+import 'package:newspod/widgets/weather_row.dart';
 
 /// The news list, pulled down to refresh, each story moved to viewed once
 /// opened, and swiped right to keep it for later or left to remove it, with a
-/// note at the top when a feed could not be read, under the row of stock
-/// prices when shown.
+/// note at the top when a feed could not be read, under the rows of stock
+/// prices and weather when shown.
 
 class NewsScreen extends StatelessWidget {
   const NewsScreen({super.key});
@@ -55,11 +57,15 @@ class NewsScreen extends StatelessWidget {
         return Column(
           children: [
             const StockRow(),
+            const WeatherRow(),
             if (news.loading) const LinearProgressIndicator(),
             Expanded(
               child: RefreshIndicator(
-                onRefresh: () =>
-                    Future.wait([news.refresh(), stockQuotes.refresh()]),
+                onRefresh: () => Future.wait([
+                  news.refresh(),
+                  stockQuotes.refresh(),
+                  weatherReports.refresh(),
+                ]),
                 child: ListView(
                   children: [
                     if (news.errors.isNotEmpty)

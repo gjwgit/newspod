@@ -1,4 +1,4 @@
-/// The settings: the feeds, and the stocks.
+/// The settings: the feeds, the stocks, and the weather.
 //
 // Time-stamp: <>
 //
@@ -29,9 +29,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:newspod/screens/feeds_screen.dart';
 import 'package:newspod/screens/stocks_screen.dart';
+import 'package:newspod/screens/weather_screen.dart';
 
-/// The feeds the news comes from, and the stocks whose prices show above
-/// it, each under its own tab.
+/// The feeds the news comes from, the stocks whose prices show above it,
+/// and the places whose weather shows under them, each under its own tab.
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -39,17 +40,20 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const DefaultTabController(
-      length: 2,
+      length: 3,
       child: Column(
         children: [
           TabBar(
             tabs: [
               Tab(icon: Icon(Icons.rss_feed), text: 'Feeds'),
               Tab(icon: Icon(Icons.show_chart), text: 'Stocks'),
+              Tab(icon: Icon(Icons.wb_sunny_outlined), text: 'Weather'),
             ],
           ),
           Expanded(
-            child: TabBarView(children: [FeedsScreen(), StocksScreen()]),
+            child: TabBarView(
+              children: [FeedsScreen(), StocksScreen(), WeatherScreen()],
+            ),
           ),
         ],
       ),

@@ -25,34 +25,9 @@
 
 library;
 
-import 'package:flutter/foundation.dart';
-
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:newspod/services/device_switch.dart';
 
 /// Whether the row of stock prices shows, off to start. A choice for this
 /// device only, kept in its preferences.
 
-class ShowStocks extends ValueNotifier<bool> {
-  ShowStocks() : super(false);
-
-  static const _key = 'newspod_show_stocks';
-
-  /// Read the choice saved on this device.
-
-  Future<void> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    value = prefs.getBool(_key) ?? false;
-  }
-
-  /// Show the prices, or not, and remember it.
-
-  Future<void> set(bool show) async {
-    value = show;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_key, show);
-  }
-}
-
-/// The app's one choice of showing the stock prices.
-
-final showStocks = ShowStocks();
+final showStocks = DeviceSwitch('newspod_show_stocks');

@@ -6,13 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:newspod/models/quote.dart';
-import 'package:newspod/services/show_stocks.dart';
+import 'package:newspod/services/device_switch.dart';
 import 'package:newspod/services/stock_list.dart';
 import 'package:newspod/services/stock_quotes.dart';
 
 void main() {
   late StockList list;
-  late ShowStocks show;
+  late DeviceSwitch show;
   late List<String> asked;
 
   // Prices as the fake fetcher answers them, by symbol.
@@ -27,7 +27,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     list = StockList(connected: () async => false);
-    show = ShowStocks();
+    show = DeviceSwitch('newspod_show_stocks');
     asked = [];
     await list.add('AAPL');
     await list.add('BAD');
@@ -55,7 +55,7 @@ void main() {
     expect(show.value, isFalse);
     await show.set(true);
 
-    final again = ShowStocks();
+    final again = DeviceSwitch('newspod_show_stocks');
     await again.load();
 
     expect(again.value, isTrue);

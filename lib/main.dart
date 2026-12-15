@@ -33,9 +33,12 @@ import 'package:newspod/app.dart';
 import 'package:newspod/constants/app.dart';
 import 'package:newspod/services/feed_list.dart';
 import 'package:newspod/services/news.dart';
+import 'package:newspod/services/place_list.dart';
 import 'package:newspod/services/show_stocks.dart';
 import 'package:newspod/services/stock_list.dart';
 import 'package:newspod/services/stock_quotes.dart';
+import 'package:newspod/services/weather_choices.dart';
+import 'package:newspod/services/weather_reports.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,6 +58,14 @@ void main() async {
   await stockList.load();
   await showStocks.load();
   stockQuotes.refresh();
+
+  // 20261216 gjw And the places, whether their weather shows under the
+  // stocks, off until turned on under Settings, and in °C or °F.
+
+  await placeList.load();
+  await showWeather.load();
+  await fahrenheit.load();
+  weatherReports.refresh();
 
   // 20260913 gjw Open at the size the window was last left at, and keep that
   // size up to date as it is resized. The user sets the size, and turns off
