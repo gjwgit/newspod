@@ -26,7 +26,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:solidpod/solidpod.dart' show getWebId;
+import 'package:solidpod/solidpod.dart' show getWebId, isUserLoggedIn;
 import 'package:solidui/solidui.dart';
 
 import 'package:newspod/constants/app.dart';
@@ -36,6 +36,7 @@ import 'package:newspod/screens/settings_screen.dart';
 import 'package:newspod/screens/stories_screen.dart';
 import 'package:newspod/services/news.dart';
 import 'package:newspod/services/place_list.dart';
+import 'package:newspod/services/pod_login_record.dart';
 import 'package:newspod/services/stock_list.dart';
 import 'package:newspod/services/stock_quotes.dart';
 import 'package:newspod/services/weather_reports.dart';
@@ -73,8 +74,22 @@ class _HomeState extends State<Home> {
       news.sync();
       stockList.sync();
       placeList.sync();
+      _recordLogin();
     }
     if (mounted) setState(() => _webId = webId);
+  }
+
+  // 20261223 gjw Home is built afresh after every login, so it is where a
+  // login is noticed and recorded. From then on, start-up shows the login
+  // page whenever the saved session cannot be restored. A stored WebID is
+  // not a session, so ask for a live login before recording one.
+
+  Future<void> _recordLogin() async {
+    try {
+      if (await isUserLoggedIn()) await PodLoginRecord.note();
+    } on Object catch (e) {
+      debugPrint('[Home] login state unknown: $e');
+    }
   }
 
   @override
