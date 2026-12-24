@@ -34,7 +34,6 @@ import 'package:newspod/constants/app.dart';
 import 'package:newspod/services/feed_list.dart';
 import 'package:newspod/services/news.dart';
 import 'package:newspod/services/place_list.dart';
-import 'package:newspod/services/pod_login_record.dart';
 import 'package:newspod/services/show_stocks.dart';
 import 'package:newspod/services/stock_list.dart';
 import 'package:newspod/services/stock_quotes.dart';
@@ -78,10 +77,9 @@ void main() async {
     await SolidWindowSize.show(const WindowOptions(title: appTitle));
   }
 
-  // 20261223 gjw Skip the login page only on a device that has never been
-  // logged in to a Pod from NewsPod. See PodLoginRecord.
+  // 20261224 gjw solidui 2.3 now keeps the record of a Pod login on this
+  // device and decides from it whether start-up shows the login page, with
+  // skipLogin left unset on SolidLogin.
 
-  final skipLogin = !await PodLoginRecord.seen();
-
-  runApp(App(skipLogin: skipLogin));
+  runApp(const App());
 }
